@@ -1,0 +1,70 @@
+# Unreal Engine
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+Builds/
+*.VC.db
+*.opensdf
+*.opendb
+*.sdf
+*.sln
+*.suo
+*.xcodeproj
+*.xcworkspace
+
+# Unreal Engine - user/editor generated
+*.log
+*.tmp
+*.bak
+*.old
+
+# Visual Studio
+.vs/
+.vscode/
+*.VC.VC.opendb
+*.vcxproj.user
+*.DotSettings.user
+
+# Rider
+.idea/
+*.sln.iml
+
+# Compiled objects / binaries
+*.obj
+*.pdb
+*.dll
+*.exe
+*.lib
+*.exp
+*.target
+*.a
+*.dylib
+*.so
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+
+# Local environment / secrets
+.env
+.env.*
+*.local
+
+# Crash reports and profiling captures (keep intentionally if needed)
+*.dmp
+*.nvuser
+*.etl
+*.trace
+
+# Packaged builds
+Dist/
+Package/
+Packaged/
+Releases/

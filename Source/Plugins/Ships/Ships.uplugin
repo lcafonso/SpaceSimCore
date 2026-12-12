@@ -1,0 +1,27 @@
+{
+  "FileVersion": 3,
+  "FriendlyName": "Ships",
+  "Description": "Modelos de nave, estatísticas e blueprints concretos.",
+  "Category": "Gameplay",
+  "CreatedBy": "SpaceSimCore Team",
+  "EnabledByDefault": true,
+  "IsBetaVersion": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "Ships",
+      "Type": "Runtime",
+      "LoadingPhase": "PostDefaultInit"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "Core",
+      "Enabled": true
+    },
+    {
+      "Name": "Spaceflight",
+      "Enabled": true
+    }
+  ]
+}

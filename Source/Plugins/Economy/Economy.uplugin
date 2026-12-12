@@ -1,0 +1,23 @@
+{
+  "FileVersion": 3,
+  "FriendlyName": "Economy",
+  "Description": "Moedas, facções, mercado e missões.",
+  "Category": "Gameplay",
+  "CreatedBy": "SpaceSimCore Team",
+  "EnabledByDefault": true,
+  "IsBetaVersion": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "Economy",
+      "Type": "Runtime",
+      "LoadingPhase": "PostDefaultInit"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "Core",
+      "Enabled": true
+    }
+  ]
+}

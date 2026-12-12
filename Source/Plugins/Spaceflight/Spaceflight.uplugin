@@ -1,0 +1,23 @@
+{
+  "FileVersion": 3,
+  "FriendlyName": "Spaceflight",
+  "Description": "Sistema genérico de voo 6DOF e física espacial. Reutilizável em qualquer projeto UE.",
+  "Category": "Gameplay",
+  "CreatedBy": "SpaceSimCore Team",
+  "EnabledByDefault": true,
+  "IsBetaVersion": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "Spaceflight",
+      "Type": "Runtime",
+      "LoadingPhase": "PostDefaultInit"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "Core",
+      "Enabled": true
+    }
+  ]
+}

@@ -28,14 +28,27 @@ Instruções compactas para sessões OpenCode neste repositório Unreal Engine 5
 - `DefaultEngine.ini` pode ser alterado pelo Editor (ex.: `AndroidFileServer`, `HardwareTargeting`) — rever antes de commitar.
 - **Large World Coordinates** está ativo por omissão em UE5.7 (`largeworldcoordinates="1"` no arranque).
 
-## Estrutura de código (`Source/SpaceSimCore/`)
+## Estrutura de código
 
-| Pasta | Conteúdo |
-|---|---|
-| `Ship/` | `SpaceShip` (pawn 6DOF, input legado) |
-| `Core/` | `SpaceSimCoreGameModeBase` (DefaultPawn + HUD) |
-| `UI/` | `SpaceHUD` (HUD de depuração) |
-| `World/`, `Simulation/`, `Gameplay/`, `Save/`, `Data/` | pastas criadas, vazias (`.gitkeep`) |
+| Local | Conteúdo |
+|-------|----------|
+| `Source/SpaceSimCore/` | Módulo de jogo (GameMode, HUD, mapa padrão) |
+| `Source/Plugins/SpaceSimCommon/` | Tipos, tags e subsistemas compartilhados (antes "Core", renomeado para evitar conflito com o modulo interno da UE) |
+| `Source/Plugins/Spaceflight/` | Sistema genérico de voo 6DOF |
+| `Source/Plugins/CelestialBodies/` | Planetas, luas, gravidade |
+| `Source/Plugins/Economy/` | Moedas, facções, mercado, missões |
+| `Source/Plugins/Dialogue/` | Diálogos e interação com NPCs |
+| `Source/Plugins/Characters/` | Personagens, animações, skeletons |
+| `Source/Plugins/Ships/` | Modelos de nave, stats, blueprints concretos |
+| `Source/SpaceSimCore/World/` | `SpaceTestMarker`, `SpaceScaleValidator` (validação LWC) |
+
+## Plugins UE (reutilizáveis)
+
+Cada plugin em `Source/Plugins/<Nome>/` tem o seu próprio `.uplugin`, `Build.cs`, `Public/` e `Private/`. Registados em `SpaceSimCore.uproject > Plugins`.
+
+**Interface de voo:** `ISpaceflightPawn` (em `Source/Plugins/Spaceflight/Public/`). O `GameMode` e o `HUD` dependem desta interface, nao de classes concretas de nave, permitindo trocar a implementacao de voo sem tocar no jogo principal.
+
+**Regra de dependência:** nenhum header `Public` de um plugin inclui headers de outro plugin. Comunicação via `UInterface`, subsistemas e delegates.
 
 ## Configuração de input (`Config/DefaultInput.ini`)
 
@@ -43,7 +56,7 @@ Eixos mapeados: `MoveForward`, `StrafeRight`, `StrafeUp`, `Turn`, `LookUp`, `Rol
 
 ## Documentação (`Docs/`)
 
-- `Vision.md`, `VerticalSlice.md`, `Architecture.md`, `TechnicalChecklist.md`, `Roadmap.md`, `Fase1.md`
+- `Vision.md`, `VerticalSlice.md`, `Architecture.md`, `TechnicalChecklist.md`, `Roadmap.md`, `Fase1.md`, `Modularity.md`
 
 ## Fluxo de trabalho típico
 
@@ -54,6 +67,7 @@ Eixos mapeados: `MoveForward`, `StrafeRight`, `StrafeUp`, `Turn`, `LookUp`, `Rol
 
 ## Fase atual (Fase 1 — em andamento)
 
-- Protótipo de voo 6DOF e escala espacial implementado em código.
-- Falta: cena de teste espacial no Editor com marcadores a 1 km / 10 km / 100 km / 1 000 km e validação de precisão LWC.
-- Próximo: origin rebasing / floating origin para distâncias > 10 000 km.
+- Estrutura modular criada (plugins Core, Spaceflight, CelestialBodies, Economy, Dialogue, Characters, Ships).
+- `SpaceShip` existe em `Source/SpaceSimCore/Ship/` (original, usado pelo GameMode) e em `Source/Plugins/Spaceflight/` (nova versão modular).
+- Falta: colocar o `SpaceScaleValidator` no mapa `L_SpaceTest` e executar os testes de validação LWC.
+- Próximo: migrar `GameMode`/`HUD` para depender de interfaces do plugin `Spaceflight`; origin rebasing > 10 000 km.

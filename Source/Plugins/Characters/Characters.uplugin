@@ -1,0 +1,23 @@
+{
+  "FileVersion": 3,
+  "FriendlyName": "Characters",
+  "Description": "Personagens, animações e skeletons.",
+  "Category": "Gameplay",
+  "CreatedBy": "SpaceSimCore Team",
+  "EnabledByDefault": true,
+  "IsBetaVersion": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "Characters",
+      "Type": "Runtime",
+      "LoadingPhase": "PostDefaultInit"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "Core",
+      "Enabled": true
+    }
+  ]
+}

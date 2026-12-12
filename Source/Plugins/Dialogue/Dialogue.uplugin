@@ -1,0 +1,23 @@
+{
+  "FileVersion": 3,
+  "FriendlyName": "Dialogue",
+  "Description": "Sistema de diálogos e interação com NPCs.",
+  "Category": "Gameplay",
+  "CreatedBy": "SpaceSimCore Team",
+  "EnabledByDefault": true,
+  "IsBetaVersion": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "Dialogue",
+      "Type": "Runtime",
+      "LoadingPhase": "PostDefaultInit"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "Core",
+      "Enabled": true
+    }
+  ]
+}

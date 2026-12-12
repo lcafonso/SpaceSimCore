@@ -67,7 +67,32 @@ Como este protótipo usa **input legado**, é necessário mapear os eixos nas **
 - [ ] Save/load da posição da nave preserva precisão em longas distâncias.
 - [ ] Confirmar `largeworldcoordinates="1"` no arranque do Editor.
 
-## Próximos passos após esta fase
+## Cena de teste no Editor (World Partition) — como criar os marcadores
+
+O código já inclui as classes necessárias em `Source/SpaceSimCore/World/`:
+
+- **`ASpaceTestMarker`** — ator marcador individual (ícone de billboard no Editor).
+- **`ASpaceScaleValidator`** — ator que, colocado na origem `(0,0,0)`, spawn automaticamente os 4 marcadores a 1 km / 10 km / 100 km / 1 000 km ao longo do eixo X e valida a precisão LWC.
+- **`ASpaceHUD`** (atualizado) — mostra a distância até cada marcador e o erro de precisão LWC da nave em tempo real.
+
+### Passo a passo no Unreal Editor
+
+1. **Compile o projeto** no Visual Studio (target `SpaceSimCoreEditor`) ou abra o projeto no Editor — ele deteta os novos ficheiros C++ e oferece compilar.
+2. **Abra o mapa** `Content/Maps/L_SpaceTest` (World Partition, mapa padrão).
+3. **Coloque um `Space Scale Validator` no nível:**
+   - No painel **Place Actors**, procure por `SpaceScaleValidator` (ou arraste o Blueprint/classe C++ se existir).
+   - Coloque o ator na origem do mundo `(0, 0, 0)`.
+   - No Details, confirme que `Auto Spawn` está marcado (true).
+   - Confirme `Marker Direction = X` (1, 0, 0) e as distâncias `1, 10, 100, 1000` km.
+4. **Inicie o jogo (PIE):** o validador spawn os 4 marcadores (`SpaceMarker_1km`, `SpaceMarker_10km`, `SpaceMarker_100km`, `SpaceMarker_1000km`) e imprime no log o erro de precisão LWC da origem.
+5. **Valide o voo:**
+   - Voe com a nave até cada marcador (W/A/S/D/E/Q + mouse).
+   - Confirme no HUD que a distância ao marcador vai a zero e que não há jitter visível de posição/câmera.
+   - Ative `stat fps`, `stat unit`, `stat streaming` no console e confirme que se mantêm estáveis.
+6. **Valide a precisão LWC:** o HUD mostra "Erro precisão LWC (nave)" em km. Perto da origem deve ser ~0; a 1 000 km pode aparecer um erro submilimétrico — isso é esperado e é exatamente o que LWC está a controlar.
+7. **Guarde o mapa** (World Partition + One File Per Actor gerará ficheiros em `Content/__ExternalActors__/` — cobertos por Git LFS).
+
+### Próximos passos após esta fase
 
 1. Validar origin rebasing / floating origin para distâncias > 10 000 km.
 2. Criar corpo planetário simples e testar gravidade direcional.

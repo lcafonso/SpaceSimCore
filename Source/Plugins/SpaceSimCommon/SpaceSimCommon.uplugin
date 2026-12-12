@@ -1,0 +1,22 @@
+{
+  "FileVersion": 3,
+  "FriendlyName": "SpaceSim Common",
+  "Description": "Tipos, tags e subsistemas compartilhados entre plugins do SpaceSimCore.",
+  "Category": "Gameplay",
+  "CreatedBy": "SpaceSimCore Team",
+  "CreatedByURL": "",
+  "DocsURL": "",
+  "MarketplaceURL": "",
+  "SupportURL": "",
+  "EnabledByDefault": true,
+  "IsBetaVersion": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "SpaceSimCommon",
+      "Type": "Runtime",
+      "LoadingPhase": "PostDefaultInit"
+    }
+  ],
+  "Plugins": []
+}

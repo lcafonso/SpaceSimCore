@@ -1,0 +1,23 @@
+{
+  "FileVersion": 3,
+  "FriendlyName": "Celestial Bodies",
+  "Description": "Planetas, luas, gravidade e sistemas estelares.",
+  "Category": "Gameplay",
+  "CreatedBy": "SpaceSimCore Team",
+  "EnabledByDefault": true,
+  "IsBetaVersion": false,
+  "Installed": false,
+  "Modules": [
+    {
+      "Name": "CelestialBodies",
+      "Type": "Runtime",
+      "LoadingPhase": "PostDefaultInit"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "Core",
+      "Enabled": true
+    }
+  ]
+}

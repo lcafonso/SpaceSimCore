@@ -13,23 +13,24 @@ Roadmap técnico inicial para construir o core de uma simulação espacial seaml
 - [x] Inicializar Git e configurar Git LFS.
 - [ ] Definir convenções de código, assets e commits.
 - [x] Criar estrutura inicial de pastas em `Source/SpaceSimCore/`.
-- [ ] Confirmar configurações de Large World Coordinates / World Partition no mapa de trabalho.
+- [x] Confirmar configurações de Large World Coordinates / World Partition no mapa de trabalho (ver [`TechnicalChecklist.md`](TechnicalChecklist.md)).
 - [ ] Definir orçamento inicial de performance (FPS, resolução, hardware alvo).
 
 **Saída**: projeto organizado, documentado e pronto para prototipagem.
 
-## Fase 1 — Protótipo de voo e escala
+## Fase 1 — Protótipo de voo e escala espacial
 
-**Objetivo**: validar navegação e escala espacial.
+**Objetivo**: validar navegação 6DOF, escala espacial e precisão de Large World Coordinates (LWC).
 
-- [ ] Criar pawn/nave 6DOF básica.
-- [ ] Input (Enhanced Input): thrust, yaw/pitch/roll, boost, brake.
-- [ ] HUD mínima: velocidade, orientação, alvo/distância.
-- [ ] Cena de teste espacial com referência de escala.
+- [x] Criar pawn/nave 6DOF básica (`Source/SpaceSimCore/Ship/SpaceShip.*`).
+- [x] Input legado configurado (`Config/DefaultInput.ini`): thrust, strafe, yaw, pitch, roll.
+- [x] HUD mínima: velocidade, orientação, posição (`Source/SpaceSimCore/UI/SpaceHUD.*`).
+- [x] GameMode base com DefaultPawn e HUD definidos (`Source/SpaceSimCore/Core/SpaceSimCoreGameModeBase.*`).
+- [ ] Cena de teste espacial com referência de escala (criar no Editor).
 - [ ] Avaliar/implementar estratégia de origin rebasing.
-- [ ] Testes de precisão em grandes distâncias.
+- [ ] Testes de precisão em grandes distâncias (1 km, 10 km, 100 km, 1 000 km).
 
-**Saída**: nave controlável com movimento estável em escala espacial.
+**Saída**: nave controlável com movimento estável em escala espacial e HUD de depuração.
 
 ## Fase 2 — Transição seamless espaço-superfície
 

@@ -8,6 +8,7 @@ Base técnica de um jogo de **simulação espacial seamless** em **Unreal Engine
 - Módulo runtime: `SpaceSimCore`
 - Configuração gráfica de alta qualidade: DX12/SM6, Lumen, Ray Tracing, Substrate, Virtual Shadows
 - Documentação inicial e convenções em [`Docs/`](Docs/)
+- Mapa de teste World Partition: `Content/Maps/L_SpaceTest`
 - Repositório Git + Git LFS inicializados
 
 ## Requisitos
@@ -45,6 +46,7 @@ Base técnica de um jogo de **simulação espacial seamless** em **Unreal Engine
 - [`Docs/Vision.md`](Docs/Vision.md) — visão, pilares e escopo
 - [`Docs/VerticalSlice.md`](Docs/VerticalSlice.md) — definição do primeiro marco jogável
 - [`Docs/Architecture.md`](Docs/Architecture.md) — direção técnica e organização
+- [`Docs/TechnicalChecklist.md`](Docs/TechnicalChecklist.md) — LWC, World Partition, streaming e testes
 - [`Docs/Roadmap.md`](Docs/Roadmap.md) — fases de desenvolvimento
 
 ## Estrutura do repositório
@@ -54,6 +56,7 @@ SpaceSimCore/
   Config/               # Configuração do projeto UE
   Content/              # Assets do jogo
   Docs/                 # Documentação de design e técnica
+  Tools/                # Scripts de automação do projeto
   Source/
     SpaceSimCore/       # Módulo runtime principal
       Core/             # Tipos base, subsistemas, utilitários

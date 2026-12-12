@@ -102,5 +102,5 @@ Source/SpaceSimCore/
 1. Criar estrutura de pastas em `Source/SpaceSimCore/`.
 2. Definir tipos/interfaces base (interação, save, dados de nave, estado de missão).
 3. Implementar protótipo de nave 6DOF.
-4. Validar Large World Coordinates + origin rebasing.
+4. Validar Large World Coordinates + origin rebasing (ver [`TechnicalChecklist.md`](TechnicalChecklist.md)).
 5. Criar mapa de teste para transição espaço-superfície.
